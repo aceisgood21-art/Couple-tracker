@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Couple's Savings Tracker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f8f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      max-width: 400px;
+      width: 100%;
+    }
+    input, button {
+      padding: 10px;
+      margin: 5px 0;
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      background-color: #4CAF50;
+      color: white;
+      cursor: pointer;
+      border: none;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    .output {
+      margin-top: 1rem;
+      background: #f0f0f0;
+      padding: 1rem;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>💑 Couple's Savings Tracker</h2>
+    <label>Daily Savings (₱):</label>
+    <input type="number" id="daily" />
+    
+    <label>Days per Week:</label>
+    <input type="number" id="days" />
+
+    <label>Years Saving:</label>
+    <input type="number" id="years" />
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div class="output" id="output"></div>
+  </div>
+
+  <script>
+    function calculate() {
+      const daily = Number(document.getElementById('daily').value);
+      const days = Number(document.getElementById('days').value);
+      const years = Number(document.getElementById('years').value);
+
+      const weeksPerYear = 52;
+      const totalWeeks = weeksPerYear * years;
+      const weeklyTotal = daily * days;
+      const individualTotal = weeklyTotal * totalWeeks;
+      const futureShare = individualTotal * 0.5;
+      const bondingShare = individualTotal * 0.5;
+      const coupleTotal = individualTotal * 2;
+
+      document.getElementById('output').innerHTML = `
+        <strong>Each Person:</strong><br>
+        Total Savings: ₱${individualTotal.toLocaleString()}<br>
+        ➤ For Future: ₱${futureShare.toLocaleString()}<br>
+        ➤ For Bonding: ₱${bondingShare.toLocaleString()}<br><br>
+        <strong>As a Couple:</strong><br>
+        Combined Savings: ₱${coupleTotal.toLocaleString()}
+      `;
+    }
+  </script>
+</body>
+</html>
